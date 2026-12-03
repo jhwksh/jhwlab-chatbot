@@ -19,6 +19,13 @@ export const evidenceText = hits => hits.map(h => `[${h.chunk.id} | ${h.chunk.se
 
 export const kstNow = () => new Date().toLocaleString("ko-KR", { timeZone: "Asia/Seoul", hour12: false });
 
+// 질문 언어를 코드가 판별해 명시합니다. 시스템 프롬프트가 한국어라서 모델이 영어 질문에도 한국어로 답하는 경우가 있었습니다.
+export function langRule(question) {
+  if (/[가-힣]/.test(question)) return "이 질문은 한국어입니다. 전체 답을 한국어로 씁니다.";
+  if (/^[\x00-\x7F\s]+$/.test(question)) return "This question is in English. Write the entire answer in English, including when you say the material has no answer.";
+  return "질문과 같은 언어로 전체 답을 씁니다.";
+}
+
 // short: 실험 E3 (답변 길이 지시)
 export function buildMessages(question, hits, weak, { short = false, split = false } = {}) {
   const system = [
@@ -31,6 +38,7 @@ export function buildMessages(question, hits, weak, { short = false, split = fal
     short ? "" : "질문이 묻는 모든 요소를 자료에서 찾아 빠짐없이 답합니다. 자료에 있는 조건·예외·수치(금액, 시간, 방법)도 함께 말하고, 한 문장으로 줄이지 않습니다. 자료에 없는 요소만 따로 '없다'고 말합니다.",
     "표에서 가져온 내용은 어느 항목(카드·상품) 칸의 내용인지 확인하고, 다른 항목의 내용을 섞지 않습니다.",
     "반드시 [질문]에 쓰인 언어로 답합니다. 영어 질문이면 영어로, 한국어 질문이면 한국어로 답합니다.",
+    langRule(question),
     `현재 시각은 ${kstNow()}(한국 시간)입니다. '오늘', '지금', '다음 주' 같은 상대 표현은 이 시각을 기준으로 해석합니다.`,
   ].filter(Boolean).join("\n");
   return [{ role: "system", content: system }, { role: "user", content: `[자료]\n${evidenceText(hits)}\n\n[질문]\n${question}` }];
