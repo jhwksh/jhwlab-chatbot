@@ -2,7 +2,8 @@
 
 [JHW Lab 블로그](https://www.jhwlab.com)의 공개 글을 근거로 한국 여행·한국어 질문에 답하는 RAG 챗봇입니다. 답변마다 근거 청크와 원문 링크를 보여 주고, 답변 품질을 자동으로 판정하며, 사람 피드백도 남길 수 있습니다.
 
-- 배포 주소: (배포 후 기입)
+- 배포 주소: https://jhwksh.github.io/jhwlab-chatbot/
+- 저장소: https://github.com/jhwksh/jhwlab-chatbot
 - 기획 문서: [PRD.md](PRD.md)
 - 평가 세트·루브릭·실험 결과: [EVAL.md](EVAL.md)
 
