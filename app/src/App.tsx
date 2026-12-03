@@ -74,7 +74,7 @@ export default function App() {
       else patch(id, { error: e instanceof ApiError ? e.message : `오류: ${e.message}`, done: true, stage: "오류" });
       setBusy(false); setDl(""); return;
     }
-    { const c = ensureCitations(answer, hits); if (c.auto) { answer = c.answer; patch(id, { answer }); } } // 모델이 [ID]를 빼먹으면 코드가 보충
+    { const c = ensureCitations(answer, hits, question); if (c.auto) { answer = c.answer; patch(id, { answer }); } } // 모델이 [ID]를 빼먹으면 코드가 보충
     patch(id, { stage: "판정" });
     try {
       const verdict = await judge(conn, judgeInput(question, evidenceText(hits), answer));

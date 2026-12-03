@@ -58,7 +58,7 @@ for (const [id, q] of QUESTIONS) {
     const res = await post({ temperature: 0.2, max_tokens: 700, messages: buildMessages(q, results, weak, { short, split }) });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     rec.answerRaw = strip((await res.json()).choices[0].message.content);
-    { const c = ensureCitations(rec.answerRaw, results); rec.answer = c.answer; rec.autoCited = c.auto; }
+    { const c = ensureCitations(rec.answerRaw, results, q); rec.answer = c.answer; rec.autoCited = c.auto; }
     try { rec.verdict = await judge(judgeInput(q, evidenceText(results), rec.answer)); } catch (e) { rec.judgeError = e.message; }
   } catch (e) { rec.error = e.message; }
   rec.seconds = +((Date.now() - t0) / 1000).toFixed(1);
