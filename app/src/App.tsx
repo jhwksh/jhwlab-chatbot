@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { hybridSearch } from "../hybrid-search.mjs";
+import { ensureCitations } from "../cite-fix.mjs";
 import { embedQuestion } from "./embed";
 import { ApiError, checkConnection, judge, judgeInput, streamChat, type Conn, type Verdict } from "./llm";
 import { buildPrompt, evidenceText, type Chunk, type Hit } from "./prompt";
@@ -73,6 +74,7 @@ export default function App() {
       else patch(id, { error: e instanceof ApiError ? e.message : `오류: ${e.message}`, done: true, stage: "오류" });
       setBusy(false); setDl(""); return;
     }
+    { const c = ensureCitations(answer, hits); if (c.auto) { answer = c.answer; patch(id, { answer }); } } // 모델이 [ID]를 빼먹으면 코드가 보충
     patch(id, { stage: "판정" });
     try {
       const verdict = await judge(conn, judgeInput(question, evidenceText(hits), answer));

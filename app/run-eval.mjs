@@ -5,6 +5,7 @@ import fs from "fs";
 import { embed } from "./embed-lib.mjs";
 import { hybridSearch } from "./hybrid-search.mjs";
 import { JUDGE_SYSTEM, judgeInput, evidenceText, buildMessages } from "./shared-prompts.mjs";
+import { ensureCitations } from "./cite-fix.mjs";
 
 const args = process.argv.slice(2);
 const name = args[0] || "E0";
@@ -56,7 +57,8 @@ for (const [id, q] of QUESTIONS) {
   try {
     const res = await post({ temperature: 0.2, max_tokens: 700, messages: buildMessages(q, results, weak, { short, split }) });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    rec.answer = strip((await res.json()).choices[0].message.content);
+    rec.answerRaw = strip((await res.json()).choices[0].message.content);
+    { const c = ensureCitations(rec.answerRaw, results); rec.answer = c.answer; rec.autoCited = c.auto; }
     try { rec.verdict = await judge(judgeInput(q, evidenceText(results), rec.answer)); } catch (e) { rec.judgeError = e.message; }
   } catch (e) { rec.error = e.message; }
   rec.seconds = +((Date.now() - t0) / 1000).toFixed(1);
