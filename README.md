@@ -4,6 +4,7 @@
 
 - 배포 주소: https://jhwksh.github.io/jhwlab-chatbot/
 - 저장소: https://github.com/jhwksh/jhwlab-chatbot
+- 평가용 데모 서버(임시): 주소 `https://gaming-finlike-directive.ngrok-free.dev/v1`, 키 `local`, 모델 `cyankiwi/Qwen3.5-4B-AWQ-4bit`. 개인 Colab 서버라 켜져 있는 동안만 동작하고, 평가가 끝나면 이 줄을 지웁니다. 배포 페이지의 "API 서버 연결" 칸에 넣고 "연결 확인"을 누르세요.
 - 기획 문서: [PRD.md](PRD.md)
 - 평가 세트·루브릭·실험 결과: [EVAL.md](EVAL.md)
 
