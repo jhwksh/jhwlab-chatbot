@@ -9,11 +9,11 @@ export class ApiError extends Error {
 }
 
 export function describeHttp(status: number, retryAfter?: string | null): string {
-  if (status === 401) return "401 인증 오류: 서버·프록시의 키를 확인하세요.";
-  if (status === 404) return "404: 주소 경로(/v1까지)와 모델명을 확인하세요. 없는 모델은 보통 404입니다.";
-  if (status === 429) return `429: 요청이 너무 많습니다. ${retryAfter ? `${retryAfter}초 뒤` : "잠시 뒤"} 다시 시도하세요. 잔액·한도는 서버 설정을 확인하세요.`;
-  if (status >= 500) return `${status} 서버 오류: 잠시 뒤 다시 시도하세요.`;
-  return `HTTP ${status} 오류`;
+  if (status === 401) return "401 authentication error: check the server key.";
+  if (status === 404) return "404: check the server path (up to /v1) and the model name.";
+  if (status === 429) return `429: too many requests. Try again ${retryAfter ? `in ${retryAfter}s` : "in a moment"}.`;
+  if (status >= 500) return `${status} server error: please try again in a moment.`;
+  return `HTTP ${status} error`;
 }
 
 function headers(c: Conn): Record<string, string> {
@@ -31,9 +31,9 @@ export async function checkConnection(c: Conn): Promise<{ connected: boolean; mo
     const json = await res.json();
     const models: string[] = (json.data || []).map((m: any) => m.id);
     const modelFound = models.includes(c.model);
-    return { connected: true, modelFound, models, message: modelFound ? "연결됨, 모델 확인됨" : `연결됐지만 모델 "${c.model}"이 목록에 없습니다.` };
+    return { connected: true, modelFound, models, message: modelFound ? "Connected, model found" : `Connected, but model "${c.model}" is not on the list.` };
   } catch (e: any) {
-    return { connected: false, modelFound: false, models: [], message: "서버에 연결하지 못했습니다. 주소(https://…/v1)와 서버(Colab·터널)가 켜져 있는지, CORS 허용을 확인하세요." };
+    return { connected: false, modelFound: false, models: [], message: "Could not reach the server. Check the address (https://…/v1) and that the server (Colab/tunnel) is on." };
   }
 }
 
@@ -48,16 +48,16 @@ export async function streamChat(c: Conn, messages: Msg[], signal: AbortSignal, 
     });
   } catch (e: any) {
     if (e.name === "AbortError") throw e;
-    throw new ApiError("network", "서버에 연결하지 못했습니다. curl은 되는데 앱만 안 되면 CORS나 ngrok 안내 페이지를 확인하세요.");
+    throw new ApiError("network", "Could not reach the answer server. It may be turned off right now — please try again later.");
   }
   if (!res.ok) throw new ApiError("http", describeHttp(res.status, res.headers.get("Retry-After")), res.status);
-  if (!res.body) throw new ApiError("stream", "응답 본문이 없습니다.");
+  if (!res.body) throw new ApiError("stream", "The server sent an empty response.");
   const reader = res.body.getReader();
   const dec = new TextDecoder();
   let buf = "", full = "", done = false;
   while (!done) {
     let chunk;
-    try { chunk = await reader.read(); } catch (e: any) { if (e.name === "AbortError") throw e; throw new ApiError("stream", "응답을 읽다가 오류가 났습니다."); }
+    try { chunk = await reader.read(); } catch (e: any) { if (e.name === "AbortError") throw e; throw new ApiError("stream", "Error while reading the answer."); }
     if (chunk.done) break;
     buf += dec.decode(chunk.value, { stream: true });
     let nl;
@@ -75,7 +75,7 @@ export async function streamChat(c: Conn, messages: Msg[], signal: AbortSignal, 
       if (typeof delta === "string") { full += delta; onText(stripThink(full)); }
     }
   }
-  if (!done) throw new ApiError("stream", "응답이 중단됐습니다. (끝 표시 [DONE] 없이 종료)");
+  if (!done) throw new ApiError("stream", "The answer was cut off. Please try again.");
 }
 
 export type Verdict = { grounded: boolean; noHalluc: boolean; cited: boolean; refusal: boolean; score: number; comment: string };

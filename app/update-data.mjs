@@ -21,14 +21,25 @@ const clean = html => tableToLines(html).replace(/<(script|style)[\s\S]*?<\/\1>/
   .replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">")
   .split("\n").map(s => s.replace(/\s+/g, " ").trim()).filter(Boolean);
 
+// 답 아래에 보여 줄 대표 사진: 글의 첫 사진이 기본이고, 첫 사진이 내용과 맞지 않는 글만 번호를 바꿉니다(0부터).
+// 예: 교통카드 글은 첫 사진이 사람 사진이라 카드 세 장이 나온 두 번째 사진(1)을 씁니다.
+const IMAGE_PICK = { "seoul-transit-guide-2026-5-essential": 1 };
+const thumb = u => u.replace(/\/w\d+-h\d+\//, "/w480/").replace(/\/s\d+(-[a-z]+)?\//, "/s480/"); // 작게 줄여 빨리 뜨게 함
+const imageOf = (html, url) => {
+  const imgs = [...html.matchAll(/<img[^>]*src="(https:\/\/[^"]+)"/g)].map(m => m[1]);
+  const slug = Object.keys(IMAGE_PICK).find(k => url.includes(k));
+  const pick = imgs[slug ? IMAGE_PICK[slug] : 0] || imgs[0];
+  return pick ? thumb(pick) : undefined;
+};
+
 const posts = feed.feed.entry
-  .map(e => ({ url: e.link.find(x => x.rel === "alternate").href, title: e.title.$t.replace(/\s+/g, " ").trim(), date: e.published.$t, lines: clean(e.content.$t) }))
+  .map(e => { const url = e.link.find(x => x.rel === "alternate").href; return { url, title: e.title.$t.replace(/\s+/g, " ").trim(), date: e.published.$t, lines: clean(e.content.$t), image: imageOf(e.content.$t, url) }; })
   .sort((a, b) => a.date.localeCompare(b.date)); // 오래된 글부터: 새 글이 늘어도 기존 ID가 유지됩니다.
 
 const chunks = [];
 const add = (p, section, body) => {
   if (!body || body.length < 120) return;
-  chunks.push({ id: `JL-${String(chunks.length + 1).padStart(3, "0")}`, text: `${p.title}. ${body}`.slice(0, 1400), url: p.url, section });
+  chunks.push({ id: `JL-${String(chunks.length + 1).padStart(3, "0")}`, text: `${p.title}. ${body}`.slice(0, 1400), url: p.url, section, ...(p.image ? { image: p.image } : {}) });
 };
 for (const p of posts) {
   const l = p.lines;
