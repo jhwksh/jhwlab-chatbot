@@ -122,7 +122,10 @@ export default function App() {
   // 사진은 인용한 글마다 한 장씩(같은 글의 청크는 한 번만), 관련 있는 순서대로 최대 2장.
   const photosOf = (t: Turn) => {
     const seen = new Set<string>();
-    return sourcesOf(t).filter(h => h.chunk.image && !seen.has(h.chunk.url) && seen.add(h.chunk.url)).slice(0, 2);
+    const top = t.hits[0]?.score ?? 0;
+    // 첫 사진은 항상, 둘째 사진은 검색 점수가 1등과 비슷할 때만 (덜 관련된 글의 사진이 끼는 것을 막음)
+    return sourcesOf(t).filter(h => h.chunk.image && !seen.has(h.chunk.url) && seen.add(h.chunk.url))
+      .filter((h, i) => i === 0 || (h.method === "vector" && h.score >= top - 0.06)).slice(0, 2);
   };
   const bodyOf = (a: string) => a.split("\n\nSources (auto-added):")[0];
 
@@ -186,7 +189,7 @@ export default function App() {
                   </div>
                 </div>
               )}
-              {t.weak && t.hits.length > 0 && t.answer && <p className="note">The guides may not fully cover this. Please check the sources below.</p>}
+              {t.weak && t.hits.length > 0 && t.answer && t.done && sourcesOf(t).length === 0 && <p className="note">The guides may not fully cover this. Please check the sources below.</p>}
               {t.done && photosOf(t).length > 0 && (
                 <div className="photos">
                   {photosOf(t).map(h => (
