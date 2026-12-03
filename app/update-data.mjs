@@ -5,7 +5,18 @@ import { embed } from "./embed-lib.mjs";
 const FEED = "https://www.jhwlab.com/feeds/posts/default?alt=json&max-results=150";
 const feed = await (await fetch(FEED)).json();
 
-const clean = html => html.replace(/<(script|style)[\s\S]*?<\/\1>/g, "")
+// 표는 한 줄 문장으로 펴면 칸이 섞이므로, 데이터 행마다 "항목: 열이름 = 값; …" 형태로 바꿉니다.
+const stripTags = s => s.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+const tableToLines = html => html.replace(/<table[\s\S]*?<\/table>/g, t => {
+  const rows = (t.match(/<tr[\s\S]*?<\/tr>/g) || []).map(r => (r.match(/<t[dh][\s\S]*?<\/t[dh]>/g) || []).map(stripTags));
+  if (rows.length < 2) return t;
+  const head = rows[0];
+  return "<p>" + rows.slice(1).filter(r => r.some(Boolean)).map(r =>
+    `${r[0]}: ` + r.slice(1).map((v, j) => `${head[j + 1] || `칸${j + 1}`} = ${v}`).join("; ")
+  ).join("</p><p>") + "</p>";
+});
+
+const clean = html => tableToLines(html).replace(/<(script|style)[\s\S]*?<\/\1>/g, "")
   .replace(/<\/(p|div|h\d|li|tr)>|<br\s*\/?>/g, "\n").replace(/<\/t[dh]>/g, " ")
   .replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">")
   .split("\n").map(s => s.replace(/\s+/g, " ").trim()).filter(Boolean);
