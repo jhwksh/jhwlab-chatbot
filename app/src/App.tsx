@@ -36,6 +36,7 @@ export default function App() {
   const [busy, setBusy] = useState(false);
   const [dl, setDl] = useState("");
   const [openSettings, setOpenSettings] = useState(false);
+  const dev = new URLSearchParams(location.search).has("dev"); // 설정은 주소 끝에 ?dev=1을 붙였을 때만 보입니다
   const abort = useRef<AbortController | null>(null);
   const endRef = useRef<HTMLDivElement | null>(null);
   const [noThink, setNoThink] = useState(load("noThink", "1") === "1");
@@ -133,7 +134,7 @@ export default function App() {
     <div className="app">
       <header className="top">
         <div className="banner-img" style={{ backgroundImage: "url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgbK-sPZXTFPsaF8D_UJjaMTIX1ZSJOnthlx_TlQFuZe6jQARlVDiUBZAi2NYf8spmu7Mo6e9IKwqi0ZIriuamcV6o96PuZQfbouqqm0WyktkA2jIrzyqQpQpX5Vey4y-ku_d2CNtAB_lirIPqboOKzpMBI4rk-PT-z6r4vZqAz9ydtg1Mq-WLR-9QInTs/w1000/SE-f3e53519-0b6d-4759-af3b-e329bb3f42ae.jpg)" }}>
-          <button className="gear" onClick={() => setOpenSettings(o => !o)} aria-expanded={openSettings}>⚙ Settings</button>
+          {dev && <button className="gear" onClick={() => setOpenSettings(o => !o)} aria-expanded={openSettings}>⚙ Settings</button>}
         </div>
         <div className="welcome">
           <h1>Ask me anything about Korea</h1>
@@ -141,7 +142,7 @@ export default function App() {
         </div>
       </header>
 
-      {openSettings && (
+      {dev && openSettings && (
         <section className="settings">
           <h2>Settings (developer)</h2>
           <p className="muted">This chatbot connects to a server that writes the answers (OpenAI-compatible API). If the default server is off, change the address here.</p>
@@ -185,7 +186,7 @@ export default function App() {
                   {t.error}
                   <div className="row">
                     <button onClick={() => ask(t.question)} disabled={busy}>Try again</button>
-                    <button className="ghost" onClick={() => setOpenSettings(true)}>Open settings</button>
+                    {dev && <button className="ghost" onClick={() => setOpenSettings(true)}>Open settings</button>}
                   </div>
                 </div>
               )}
