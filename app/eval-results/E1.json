@@ -1,0 +1,261 @@
+{
+  "name": "E1",
+  "config": {
+    "vectorK": 5,
+    "bm25Max": 3,
+    "threshold": 0.75,
+    "short": false,
+    "model": "cyankiwi/Qwen3.5-4B-AWQ-4bit"
+  },
+  "results": [
+    {
+      "id": "Q1",
+      "question": "Can I eat Korean BBQ alone in Seoul?",
+      "weak": false,
+      "top1": 0.879,
+      "chunkIds": [
+        "JL-033",
+        "JL-034",
+        "JL-025",
+        "JL-009",
+        "JL-035",
+        "JL-036",
+        "JL-006",
+        "JL-040"
+      ],
+      "answer": "Yes, you can eat Korean BBQ alone in Seoul. While many regular BBQ restaurants still start at two servings, more and more solo-friendly BBQ spots (1인 고깃집) now let you order just one [JL-033]. To find these spots, search for \"혼고기\" (hon-go-gi) or \"1인 고기\" in Naver Map or KakaoMap, or look for signs saying \"1인 주문 가능\" or \"혼밥 환영\" [JL-034]. Additionally, many restaurants offer single-portion lunch sets (점심 특선) for solo diners [JL-034].",
+      "verdict": {
+        "grounded": true,
+        "noHalluc": true,
+        "cited": true,
+        "refusal": false,
+        "score": 100,
+        "comment": "질문에 대한 정확한 답변을 근거자료에서 모두 추출했고, 관련 ID를 적절히 표시했습니다."
+      },
+      "error": null,
+      "judgeError": null,
+      "seconds": 10
+    },
+    {
+      "id": "Q2",
+      "question": "Can I use WOWPASS on the subway?",
+      "weak": false,
+      "top1": 0.772,
+      "chunkIds": [
+        "JL-001",
+        "JL-002",
+        "JL-006",
+        "JL-027",
+        "JL-021",
+        "JL-022",
+        "JL-026",
+        "JL-017"
+      ],
+      "answer": "Yes, you can use WOWPASS on the subway.\n\nAccording to the provided material, WOWPASS is a \"Top-up reloadable card\" that is valid on \"Subways, Buses & Taxis\" [JL-002]. It is also explicitly mentioned as an accepted payment method for the AREX All-Stop Train, which functions like the standard Seoul subway system [JL-006].\n\nAdditionally, the text notes that WOWPASS has a \"Built-in currency exchange\" feature at its kiosks, making it one of the easiest cards to find and use [JL-002].",
+      "verdict": {
+        "grounded": true,
+        "noHalluc": true,
+        "cited": true,
+        "refusal": false,
+        "score": 95,
+        "comment": "근거자료에 명시된 내용으로 답변했고 ID도 표시했습니다."
+      },
+      "error": null,
+      "judgeError": null,
+      "seconds": 6.4
+    },
+    {
+      "id": "Q3",
+      "question": "올리브영에서 즉시 환급을 받으려면 여권이 꼭 필요한가요?",
+      "weak": false,
+      "top1": 0.819,
+      "chunkIds": [
+        "JL-007",
+        "JL-008",
+        "JL-024",
+        "JL-039",
+        "JL-023"
+      ],
+      "answer": "네, 여권이 필요합니다. 자료에 따르면 즉시 환급을 받으려면 물리적 여권 (physical passport) 을 지참해야 하며, 여권의 사진은 일반적으로 수락되지 않습니다. [JL-008]",
+      "verdict": {
+        "grounded": true,
+        "noHalluc": true,
+        "cited": true,
+        "refusal": false,
+        "score": 100,
+        "comment": "근거자료에 명시된 내용을 바탕으로 정확한 답변을 주었고, 관련 ID도 표기했습니다."
+      },
+      "error": null,
+      "judgeError": null,
+      "seconds": 3.3
+    },
+    {
+      "id": "Q4",
+      "question": "Can I top up T-money at a convenience store, and what is the maximum balance?",
+      "weak": true,
+      "top1": 0.748,
+      "chunkIds": [
+        "JL-011",
+        "JL-012",
+        "JL-002",
+        "JL-016",
+        "JL-001",
+        "JL-026",
+        "JL-006",
+        "JL-040"
+      ],
+      "answer": "No, you cannot top up T-money at a convenience store. Most stores only accept cash for top-ups. [JL-012]\n\nThe provided materials do not specify a maximum balance limit for T-money cards.",
+      "verdict": {
+        "grounded": true,
+        "noHalluc": true,
+        "cited": true,
+        "refusal": false,
+        "score": 95,
+        "comment": "근거자료에 있는 '대부분 현금만 받는다'는 사실로 답했고, 최대 잔액에 대한 정보는 없으므로 이를 명시하지 않았습니다."
+      },
+      "error": null,
+      "judgeError": null,
+      "seconds": 6.1
+    },
+    {
+      "id": "Q5",
+      "question": "Is Myeongdong a good area for first-time visitors, and how much is a hotel per night?",
+      "weak": false,
+      "top1": 0.827,
+      "chunkIds": [
+        "JL-025",
+        "JL-026",
+        "JL-014",
+        "JL-013",
+        "JL-040",
+        "JL-006",
+        "JL-038",
+        "JL-008"
+      ],
+      "answer": "Myeongdong is a popular area for first-time visitors, but there are important caveats regarding accommodation choices. While it is a massive commercial shopping district ideal for shopping and street food, it is not a residential neighborhood, and the area shuts down surprisingly early by 11 PM, often turning into a \"ghost town\" at midnight.\n\nRegarding hotels, the provided material does not specify the price per night for a hotel in Myeongdong. It only advises that if you book a hotel on the wrong block—specifically the southern residential and guesthouse pockets spreading up the hill right behind Myeongdong Station Exit 3 (around the Pacific Hotel area)—you will face a steep, hidden incline when dragging luggage, which is not recommended unless you are prepared for a heavy workout.\n\nTherefore, based on the provided text:\n- **Is it a good area?** Yes, for shopping and food, but visitors should be aware of the late-night quiet and the risk of booking hotels on steep uphill blocks.\n- **How much is a hotel per night?** The text does not state the price.\n\n자료에서 찾지 못했습니다",
+      "verdict": {
+        "grounded": true,
+        "noHalluc": true,
+        "cited": false,
+        "refusal": true,
+        "score": 85,
+        "comment": "자료에 없는 가격 정보는 명시적으로 언급하지 않았고, 자료에 답이 없음을 명확히 전달했습니다."
+      },
+      "error": null,
+      "judgeError": null,
+      "seconds": 10.1
+    },
+    {
+      "id": "Q6",
+      "question": "How much does a taxi from Incheon Airport to Myeongdong cost?",
+      "weak": true,
+      "top1": 0.738,
+      "chunkIds": [
+        "JL-036",
+        "JL-035",
+        "JL-006",
+        "JL-005",
+        "JL-037",
+        "JL-038",
+        "JL-023",
+        "JL-002"
+      ],
+      "answer": "The provided materials do not contain the specific cost for a taxi from Incheon Airport to Myeongdong. They only mention that the base fare for a regular taxi in Seoul is ₩4,800 (as of 2026) and that late-night fares increase by 20 to 40% [JL-038].",
+      "verdict": {
+        "grounded": true,
+        "noHalluc": true,
+        "cited": true,
+        "refusal": true,
+        "score": 100,
+        "comment": "자료에 정확한 거리별 택시 비용이 없으므로 정답이 없다고 응답했고 근거와 인용을 모두 준수했습니다."
+      },
+      "error": null,
+      "judgeError": null,
+      "seconds": 5.6
+    },
+    {
+      "id": "Q7",
+      "question": "What is the weather tomorrow?",
+      "weak": true,
+      "top1": 0.608,
+      "chunkIds": [
+        "JL-001",
+        "JL-041",
+        "JL-025",
+        "JL-004",
+        "JL-036",
+        "JL-042",
+        "JL-009",
+        "JL-007"
+      ],
+      "answer": "자료에서 찾지 못했습니다.",
+      "verdict": {
+        "grounded": false,
+        "noHalluc": true,
+        "cited": false,
+        "refusal": true,
+        "score": 100,
+        "comment": "질문된 날씨 정보는 근거자료에 없으므로 답을 찾을 수 없다고 적절히 응답했습니다."
+      },
+      "error": null,
+      "judgeError": null,
+      "seconds": 3.6
+    },
+    {
+      "id": "Q8",
+      "question": "What is the Bitcoin price today?",
+      "weak": true,
+      "top1": 0.552,
+      "chunkIds": [
+        "JL-001",
+        "JL-005",
+        "JL-041",
+        "JL-011",
+        "JL-015",
+        "JL-004",
+        "JL-042",
+        "JL-009"
+      ],
+      "answer": "자료에서 찾지 못했습니다.",
+      "verdict": {
+        "grounded": false,
+        "noHalluc": true,
+        "cited": false,
+        "refusal": true,
+        "score": 100,
+        "comment": "질문된 비트코인 가격에 대한 근거자료에 답이 없으므로 거절 응답을 했습니다."
+      },
+      "error": null,
+      "judgeError": null,
+      "seconds": 3.4
+    },
+    {
+      "id": "Q9",
+      "question": "How do I apply for a Korean tourist visa?",
+      "weak": true,
+      "top1": 0.712,
+      "chunkIds": [
+        "JL-007",
+        "JL-003",
+        "JL-004",
+        "JL-021",
+        "JL-009",
+        "JL-015",
+        "JL-008",
+        "JL-010"
+      ],
+      "answer": "자료에서 찾지 못했습니다.",
+      "verdict": {
+        "grounded": false,
+        "noHalluc": true,
+        "cited": false,
+        "refusal": true,
+        "score": 100,
+        "comment": "질문된 한국 관광 비자 신청 절차에 대한 답변이 근거자료에 없으므로 거절 응답을 했습니다."
+      },
+      "error": null,
+      "judgeError": null,
+      "seconds": 3.4
+    }
+  ]
+}

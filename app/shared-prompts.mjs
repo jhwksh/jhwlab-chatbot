@@ -1,0 +1,35 @@
+// 앱(src)과 평가 실행기(run-eval.mjs)가 함께 쓰는 프롬프트 문구입니다. 한 곳에서만 고칩니다.
+
+export const JUDGE_SYSTEM = `당신은 RAG 챗봇 답변의 평가자입니다. 아래 [질문], [근거자료], [답변]을 읽고 다음 기준으로 JSON만 출력합니다.
+grounded: 답변 내용이 근거자료에서 나왔는가 (true 또는 false)
+noHalluc: 근거에 없는 사실을 지어내지 않았는가 (true 또는 false)
+cited: 답변에 [ID] 표시가 있는가 (true 또는 false)
+refusal: 근거자료에 답이 없어 답을 찾을 수 없다고 응답했으면 true, 그 외에는 false
+score: grounded, noHalluc, cited를 반영한 0~100 사이 정수
+comment: 짧은 한국어 평어
+
+출력 예시:
+{"grounded":true,"noHalluc":true,"cited":true,"refusal":false,"score":90,"comment":"자료에 있는 일정으로 답했고 ID를 표시했습니다."}`;
+
+export function judgeInput(question, evidence, answer) {
+  return `[질문] ${question}\n\n[근거자료]\n${evidence}\n\n[답변]\n${answer}`;
+}
+
+export const evidenceText = hits => hits.map(h => `[${h.chunk.id} | ${h.chunk.section}] ${h.chunk.text}`).join("\n");
+
+export const kstNow = () => new Date().toLocaleString("ko-KR", { timeZone: "Asia/Seoul", hour12: false });
+
+// short: 실험 E3 (답변 길이 지시)
+export function buildMessages(question, hits, weak, { short = false, split = false } = {}) {
+  const system = [
+    "다음 자료는 JHW Lab 블로그(www.jhwlab.com)의 한국 여행·한국어 공개 글에서 뽑은 조각입니다.",
+    "자료에 있는 내용만 답하고, 자료에 없으면 '자료에서 찾지 못했습니다'라고 말합니다.",
+    weak ? "주의: 검색된 조각의 유사도가 낮습니다. 짧게 답합니다." : "",
+    short ? "답은 3문장 이내로 짧게 씁니다." : "",
+    split ? "질문이 여러 부분이면 부분마다 따로 답합니다. 자료에 있는 부분은 자료대로 답하고, 자료에 없는 부분만 '자료에 없다'고 말합니다. 어떤 부분이 자료에 없다고 해서 자료에 있는 다른 부분을 부정하지 않습니다." : "",
+    "근거가 된 조각의 [ID]를 답 안에서 표시합니다. 예: [JL-003]",
+    "반드시 [질문]에 쓰인 언어로 답합니다. 영어 질문이면 영어로, 한국어 질문이면 한국어로 답합니다.",
+    `현재 시각은 ${kstNow()}(한국 시간)입니다. '오늘', '지금', '다음 주' 같은 상대 표현은 이 시각을 기준으로 해석합니다.`,
+  ].filter(Boolean).join("\n");
+  return [{ role: "system", content: system }, { role: "user", content: `[자료]\n${evidenceText(hits)}\n\n[질문]\n${question}` }];
+}

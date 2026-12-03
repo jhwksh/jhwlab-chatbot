@@ -1,0 +1,29 @@
+:root { --bg:#fff; --fg:#1f2937; --muted:#6b7280; --card:#f6f7f9; --line:#e5e7eb; --accent:#2563eb; --warn:#b45309; --ok:#15803d; --err:#fee2e2; }
+@media (prefers-color-scheme: dark) { :root { --bg:#111827; --fg:#e5e7eb; --muted:#9ca3af; --card:#1f2937; --line:#374151; --accent:#60a5fa; --warn:#fbbf24; --ok:#4ade80; --err:#7f1d1d; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { margin: 0 0 8px; } h2 { font-size: 1rem; margin: 0 0 8px; }
+a { color: var(--accent); }
+.lead, .muted { color: var(--muted); font-size: .9rem; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin: 14px 0; }
+label { display: block; font-size: .85rem; margin-bottom: 8px; }
+input { display: block; width: 100%; padding: 8px; margin-top: 4px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); font: inherit; }
+button { padding: 8px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--accent); color: #fff; font: inherit; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+.ask { display: flex; gap: 8px; } .ask input { margin: 0; }
+.samples { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.chip { background: var(--card); color: var(--fg); font-size: .85rem; padding: 4px 10px; border-radius: 999px; }
+.ok { color: var(--ok); } .warn { color: var(--warn); }
+.banner { background: var(--err); padding: 8px 12px; border-radius: 6px; }
+.a { white-space: pre-wrap; } .q { font-weight: 600; margin: 0; } .stage { margin: 0; color: var(--muted); font-size: .8rem; }
+.sources { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.src { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; font-size: .85rem; max-width: 100%; }
+.badge { margin-top: 10px; } pre { white-space: pre-wrap; background: var(--bg); padding: 8px; border-radius: 6px; }
+.check input{display:inline;width:auto}
+.evidence { margin: 10px 0 4px; font-size: .9rem; }
+.feedback { margin: 6px 0; } .feedback button { padding: 2px 10px; font-size: .9rem; }
+.feedback .off { background: var(--bg); color: var(--fg); }
+.feedback .on { background: var(--accent); color: #fff; }
+.feedback .star { padding: 0 4px; font-size: 1.2rem; border: none; }
+.feedback .star.off { color: var(--muted); } .feedback .star.on { background: transparent; color: #f59e0b; }
